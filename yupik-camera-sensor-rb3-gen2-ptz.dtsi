@@ -59,6 +59,8 @@
 		//ir cut
 		gpios = <&pm8350c_gpios 8 0>,
 			<&pm8350c_gpios 9 0>;
+		gpio-custom1 = <0>;
+		gpio-custom2 = <1>;
 		gpio-req-tbl-num = <0 1>;
 		gpio-req-tbl-flags = <0 0>;
 		gpio-req-tbl-label = "CAM_CUSTOM1",   // ir_cut_ctrl_A
