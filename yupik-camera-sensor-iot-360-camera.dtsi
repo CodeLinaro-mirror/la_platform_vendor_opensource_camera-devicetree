@@ -197,9 +197,9 @@
 		cell-index = <1>;
 		compatible = "qcom,eeprom";
 		cam_vaf-supply = <&camera_vaf_ldo>;
-		cam_vio-supply = <&camera0_vio_ldo>;
-		cam_vana-supply = <&camera0_vana_ldo>;
-		cam_vdig-supply = <&camera0_vdig_ldo>;
+		cam_vio-supply = <&camera1_vio_ldo>;
+		cam_vana-supply = <&camera1_vana_ldo>;
+		cam_vdig-supply = <&camera1_vdig_ldo>;
 		cam_clk-supply = <&cam_cc_titan_top_gdsc>;
 		regulator-names = "cam_vaf", "cam_vio", "cam_vana","cam_vdig","cam_clk";
 		rgltr-cntrl-support;
@@ -312,9 +312,9 @@
 		cell-index = <2>;
 		compatible = "qcom,eeprom";
 		cam_vaf-supply = <&camera_vaf_ldo>;
-		cam_vio-supply = <&camera0_vio_ldo>;
-		cam_vana-supply = <&camera0_vana_ldo>;
-		cam_vdig-supply = <&camera0_vdig_ldo>;
+		cam_vio-supply = <&camera2_vio_ldo>;
+		cam_vana-supply = <&camera2_vana_ldo>;
+		cam_vdig-supply = <&camera2_vdig_ldo>;
 		cam_clk-supply = <&cam_cc_titan_top_gdsc>;
 		regulator-names = "cam_vaf", "cam_vio", "cam_vana","cam_vdig","cam_clk";
 		rgltr-cntrl-support;
@@ -346,9 +346,9 @@
 		cell-index = <3>;
 		compatible = "qcom,eeprom";
 		cam_vaf-supply = <&camera_vaf_ldo>;
-		cam_vio-supply = <&camera0_vio_ldo>;
-		cam_vana-supply = <&camera0_vana_ldo>;
-		cam_vdig-supply = <&camera0_vdig_ldo>;
+		cam_vio-supply = <&camera3_vio_ldo>;
+		cam_vana-supply = <&camera3_vana_ldo>;
+		cam_vdig-supply = <&camera3_vdig_ldo>;
 		cam_clk-supply = <&cam_cc_titan_top_gdsc>;
 		regulator-names = "cam_vaf", "cam_vio", "cam_vana","cam_vdig","cam_clk";
 		rgltr-cntrl-support;
