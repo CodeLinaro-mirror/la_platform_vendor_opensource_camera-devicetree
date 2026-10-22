@@ -303,8 +303,8 @@
 		status = "ok";
 	};
 
-	qcom,cam-sensor9 {
-		cell-index = <9>;
+	qcom,cam-sensor13 {
+		cell-index = <13>;
 		compatible = "qcom,cam-sensor";
 		csiphy-sd-index = <1>;
 		sensor-position-roll = <270>;
