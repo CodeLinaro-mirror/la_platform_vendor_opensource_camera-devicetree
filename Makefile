@@ -1,5 +1,6 @@
 ifeq ($(TARGET_BOARD_PLATFORM),shikra)
-DTBS_TARGETS += shikra-camera.dtbo
+DTBS_TARGETS += shikra-camera.dtbo \
+                shikra-camera-iqs.dtbo
 CAMERA_KERNEL_ROOT := ${ANDROID_BUILD_TOP}/vendor/qcom/opensource/camera-kernel/camera
 CAMERA_KERNEL_INCLUDE := ${CAMERA_KERNEL_ROOT}
 KERNEL_INCLUDE := ${ANDROID_BUILD_TOP}/kernel_platform/common/include
