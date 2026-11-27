@@ -303,6 +303,50 @@
 		status = "ok";
 	};
 
+	qcom,cam-sensor13 {
+		cell-index = <13>;
+		compatible = "qcom,cam-sensor";
+		csiphy-sd-index = <1>;
+		sensor-position-roll = <270>;
+		sensor-position-pitch = <0>;
+		sensor-position-yaw = <180>;
+		eeprom-src = <&eeprom_wide>;
+		ois-src = <&ois_wide>;
+		actuator-src = <&actuator_triple_wide>;
+		led-flash-src = <&led_flash_triple_rear_wide>;
+		cam_vio-supply = <&L5M>;
+		cam_vdig-supply = <&L1N>;
+		cam_clk-supply = <&cam_cc_titan_top_gdsc>;
+		cam_vana-supply = <&L6M>;
+		cam_vaf-supply = <&L7M>;
+		cam_v_custom1-supply = <&L3N>;
+		regulator-names = "cam_vio", "cam_vdig", "cam_clk", "cam_vana",
+			"cam_vaf", "cam_v_custom1";
+		rgltr-cntrl-support;
+		rgltr-min-voltage = <1800000 1104000 0 2800000 2960000 1800000>;
+		rgltr-max-voltage = <1800000 1104000 0 2800000 2960000 1800000>;
+		rgltr-load-current = <4000 913000 0 91400 119000 63100>;
+		gpio-no-mux = <0>;
+		pinctrl-names = "cam_default", "cam_suspend";
+		pinctrl-0 = <&cam_sensor_mclk1_active
+				 &cam_sensor_active_rst1>;
+		pinctrl-1 = <&cam_sensor_mclk1_suspend
+				 &cam_sensor_suspend_rst1>;
+		gpios = <&tlmm 90 0>,
+			<&tlmm 15 0>;
+		gpio-reset = <1>;
+		gpio-req-tbl-num   = <0 1>;
+		gpio-req-tbl-flags = <1 0>;
+		gpio-req-tbl-label = "CAMIF_MCLK1",
+		                           "CAM_RESET1";
+		cci-master = <CCI_MASTER_1>;
+		clocks = <&cambistmclkcc CAM_BIST_MCLK_CC_MCLK1_CLK>;
+		clock-names = "cam_clk";
+		clock-cntl-level = "nominal";
+		clock-rates = <24000000>;
+		status = "ok";
+	};
+
 	qcom,cam-sensor8 {
 		cell-index = <8>;
 		compatible = "qcom,cam-sensor";
@@ -450,6 +494,40 @@
 		clock-rates = <24000000>;
 		status = "ok";
 	};
+	/* lattice HDK rear adapter: C0 M1, CSI0, Nav J600 */
+	qcom,cam-sensor11 {
+		cell-index = <11>;
+		compatible = "qcom,cam-sensor";
+		csiphy-sd-index = <0>;
+		sensor-position-roll = <270>;
+		sensor-position-pitch = <0>;
+		sensor-position-yaw = <180>;
+		cam_vio-supply = <&L5M>;
+		cam_vdig-supply = <&vph_pwr_vreg>;
+		cam_clk-supply = <&cam_cc_titan_top_gdsc>;
+		cam_vana-supply = <&vph_pwr_vreg>;
+		cam_vaf-supply = <&vph_pwr_vreg>;
+		cam_v_custom1-supply = <&vph_pwr_vreg>;
+		regulator-names = "cam_vio", "cam_vdig", "cam_clk", "cam_vana", "cam_vaf", "cam_v_custom1";
+		rgltr-cntrl-support;
+		rgltr-min-voltage = <1800000 3600000 0 3600000 3600000 3600000>;
+		rgltr-max-voltage = <1800000 3600000 0 3600000 3600000 3600000>;
+		rgltr-load-current = <4000 913000 0 91400 119000 63100>;
+		gpio-no-mux = <0>;
+		pinctrl-names = "cam_default", "cam_suspend";
+		pinctrl-0 = <&cam_sensor_active_rst0>;
+		pinctrl-1 = <&cam_sensor_suspend_rst0>;
+		gpios = <&tlmm 13 0>;
+		gpio-reset = <0>;
+		gpio-req-tbl-num = <0>;
+		gpio-req-tbl-flags = <0>;
+		gpio-req-tbl-label = "CAM_RESET0";
+		cci-master = <CCI_MASTER_1>;
+		clocks = <&cambistmclkcc CAM_BIST_MCLK_CC_MCLK0_CLK>;
+		clock-names = "cam_clk";
+		clock-cntl-level = "nominal";
+		clock-rates = <24000000>;
+	};
 };
 
 &cam_cci1 {
@@ -543,6 +621,40 @@
 		status = "ok";
 	};
 
+	/* lattice HDK rear adapter: C1 M0, CSI3, Nav J601 */
+	qcom,cam-sensor12 {
+		cell-index = <12>;
+		compatible = "qcom,cam-sensor";
+		csiphy-sd-index = <3>;
+		sensor-position-roll = <270>;
+		sensor-position-pitch = <0>;
+		sensor-position-yaw = <180>;
+		cam_vio-supply = <&L5M>;
+		cam_vdig-supply = <&vph_pwr_vreg>;
+		cam_clk-supply = <&cam_cc_titan_top_gdsc>;
+		cam_vana-supply = <&vph_pwr_vreg>;
+		cam_vaf-supply = <&vph_pwr_vreg>;
+		cam_v_custom1-supply = <&vph_pwr_vreg>;
+		regulator-names = "cam_vio", "cam_vdig", "cam_clk", "cam_vana", "cam_vaf", "cam_v_custom1";
+		rgltr-cntrl-support;
+		rgltr-min-voltage = <1800000 3600000 0 3600000 3600000 3600000>;
+		rgltr-max-voltage = <1800000 3600000 0 3600000 3600000 3600000>;
+		rgltr-load-current = <4000 913000 0 91400 119000 63100>;
+		gpio-no-mux = <0>;
+		pinctrl-names = "cam_default", "cam_suspend";
+		pinctrl-0 = <&cam_sensor_active_rst3>;
+		pinctrl-1 = <&cam_sensor_suspend_rst3>;
+		gpios = <&tlmm 109 0>;
+		gpio-reset = <0>;
+		gpio-req-tbl-num = <0>;
+		gpio-req-tbl-flags = <0>;
+		gpio-req-tbl-label = "CAM_RESET3";
+		cci-master = <CCI_MASTER_0>;
+		clocks = <&cambistmclkcc CAM_BIST_MCLK_CC_MCLK3_CLK>;
+		clock-names = "cam_clk";
+		clock-cntl-level = "nominal";
+		clock-rates = <24000000>;
+	};
 };
 
 &cam_cci2 {
