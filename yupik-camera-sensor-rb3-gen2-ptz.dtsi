@@ -1,0 +1,285 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+#include <dt-bindings/msm-camera.h>
+&pm8350c_gpios {
+	ir_cut_ctrl_A: ir_cut_ctrl_A {
+		status = "ok";
+		pins = "gpio8";
+		function = "func0";
+		output-low;
+		bias-disable;
+		power-source = <0>;
+		qcom,drive-strength = <3>;
+		drive-push-pull;
+	};
+
+	ir_cut_ctrl_B: ir_cut_ctrl_B {
+		status = "ok";
+		pins = "gpio9";
+		function = "func0";
+		output-low;
+		bias-disable;
+		power-source = <0>;
+		qcom,drive-strength = <3>;
+		drive-push-pull;
+	};
+};
+
+&soc {
+	//VDDM
+	camera0_vdig_ldo: gpio-regulator@0 {
+		compatible = "regulator-fixed";
+		reg = <0x00 0x00>;
+		regulator-name = "camera0_vdig_ldo";
+		regulator-min-microvolt = <1200000>;
+		regulator-max-microvolt = <1200000>;
+		regulator-enable-ramp-delay = <233>;
+		enable-active-high;
+		gpio = <&tlmm 123 0>;
+	};
+	//VDDL
+	camera0_vio_ldo: gpio-regulator@1 {
+		compatible = "regulator-fixed";
+		reg = <0x01 0x00>;
+		regulator-name = "camera0_vio_ldo";
+		regulator-min-microvolt = <1800000>;
+		regulator-max-microvolt = <1800000>;
+		regulator-enable-ramp-delay = <233>;
+		enable-active-high;
+		vin-supply = <&pm8350c_l8>;
+	};
+
+	camera_ir_led: qcom,camera-ir-led@1 {
+		cell-index = <1>;
+		reg = <0x00>;
+		compatible = "qcom,camera-ir-led";
+		i2c = <&PCA9632>;
+		//ir cut
+		gpios = <&pm8350c_gpios 8 0>,
+			<&pm8350c_gpios 9 0>;
+		gpio-custom1 = <0>;
+		gpio-custom2 = <1>;
+		gpio-req-tbl-num = <0 1>;
+		gpio-req-tbl-flags = <0 0>;
+		gpio-req-tbl-label = "CAM_CUSTOM1",   // ir_cut_ctrl_A
+					"CAM_CUSTOM2"; // ir_cut_ctrl_B
+	};
+
+	qcom,cam-res-mgr {
+		compatible = "qcom,cam-res-mgr";
+		status = "ok";
+	};
+};
+
+&tlmm {
+	lens_driver_active_rst0: lens_driver_active_rst0 {
+		/*RESET*/
+		mux {
+			pins = "gpio117";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio117";
+			bias-disable; /* No PULL */
+			drive-strength = <2>; /* 2 MA */
+		};
+	};
+
+	lens_driver_suspend_rst0: lens_driver_suspend_rst0 {
+		/*RESET*/
+		mux {
+			pins = "gpio117";
+			function = "gpio";
+		};
+		config {
+			pins = "gpio117";
+			bias-pull-down; /* PULL DOWN */
+			drive-strength = <2>; /* 2 MA */
+			output-low;
+		};
+	};
+
+	lens_driver0_spi_active: lens_driver0_spi_active {
+		mux {
+			pins = "gpio44", "gpio45", "gpio46",
+					"gpio47";
+			function = "qup13";
+		};
+
+		config {
+			pins = "gpio44", "gpio45", "gpio46",
+					"gpio47";
+			drive-strength = <6>;
+			bias-disable;
+		};
+	};
+
+	lens_driver0_spi_sleep: lens_driver0_spi_sleep {
+		mux {
+			pins = "gpio44", "gpio45", "gpio46";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio44", "gpio45", "gpio46";
+			drive-strength = <6>;
+			bias-disable;
+		};
+	};
+
+	lens_driver0_spi_cs_sleep: lens_driver0_spi_cs_sleep {
+		mux {
+			pins = "gpio47";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio47";
+			drive-strength = <6>;
+			bias-pull-up;
+			output-high;
+		};
+	};
+};
+
+&qupv3_se11_spi {
+	pinctrl-names = "default", "sleep";
+	pinctrl-0 = <&lens_driver0_spi_active>;
+	pinctrl-1 = <&lens_driver0_spi_sleep>,
+				<&lens_driver0_spi_cs_sleep>;
+	status = "ok";
+
+	lens_driver0: lens_driver@0 {
+		compatible = "qcom,cam-spi-lens-driver";
+		cell-index = <0>;
+		reg = <0>;
+		spi-max-frequency = <10000000>;
+		spi-cpha;
+		spi-cpol;
+		pinctrl-names = "cam_default", "cam_suspend";
+		pinctrl-0 = <&lens_driver_active_rst0>;
+		pinctrl-1 = <&lens_driver_suspend_rst0>;
+		gpios = <&tlmm 117 0>;
+		gpio-reset = <0>;
+		gpio-req-tbl-num = <0>;
+		gpio-req-tbl-flags = <2>;
+		gpio-req-tbl-label = "CAM_RESET0";
+	};
+};
+
+&cam_cci0 {
+	/*imx462*/
+	qcom,cam-sensor0 {
+		cell-index = <0>;
+		compatible = "qcom,cam-sensor";
+		csiphy-sd-index = <0>;
+		sensor-position-roll = <0>;
+		sensor-position-pitch = <0>;
+		sensor-position-yaw = <180>;
+		ir-led-src = <&camera_ir_led>;
+		cam_vio-supply = <&camera0_vio_ldo>;
+		cam_vdig-supply = <&camera0_vdig_ldo>;
+		cam_clk-supply = <&cam_cc_titan_top_gdsc>;
+		regulator-names = "cam_vio", "cam_vdig", "cam_clk";
+		rgltr-cntrl-support;
+		rgltr-min-voltage = <1800000 1200000 0>;
+		rgltr-max-voltage = <1800000 1200000 0>;
+		rgltr-load-current = <120000 1200000 0>;
+		gpio-no-mux = <0>;
+		pinctrl-names = "cam_default", "cam_suspend";
+		pinctrl-0 = <&cam_sensor_mclk0_active
+				&cam_sensor_active_rst0>;
+		pinctrl-1 = <&cam_sensor_mclk0_suspend
+				&cam_sensor_suspend_rst0>;
+		gpios = <&tlmm 64 0>,
+			<&tlmm 20 0>;
+		gpio-reset = <1>;
+		gpio-req-tbl-num = <0 1>;
+		gpio-req-tbl-flags = <1 0>;
+		gpio-req-tbl-label = "CAMIF_MCLK0",
+					"CAM_RESET0";
+		cci-master = <0>;
+		status = "ok";
+		clocks = <&camcc CAM_CC_MCLK0_CLK>;
+		clock-names = "cam_clk";
+		clock-cntl-level = "nominal";
+		clock-rates = <24000000>;
+	};
+
+	/*imx334*/
+	qcom,cam-sensor1 {
+		cell-index = <1>;
+		compatible = "qcom,cam-sensor";
+		csiphy-sd-index = <0>;
+		sensor-position-roll = <0>;
+		sensor-position-pitch = <0>;
+		sensor-position-yaw = <180>;
+		ir-led-src = <&camera_ir_led>;
+		cam_vio-supply = <&camera0_vio_ldo>;
+		cam_vdig-supply = <&camera0_vdig_ldo>;
+		cam_clk-supply = <&cam_cc_titan_top_gdsc>;
+		regulator-names = "cam_vio", "cam_vdig", "cam_clk";
+		rgltr-cntrl-support;
+		rgltr-min-voltage = <1800000 1200000 0>;
+		rgltr-max-voltage = <1800000 1200000 0>;
+		rgltr-load-current = <120000 1200000 0>;
+		lens-driver-src = <&lens_driver0>;
+		gpio-no-mux = <0>;
+		pinctrl-names = "cam_default", "cam_suspend";
+		pinctrl-0 = <&cam_sensor_mclk0_active
+				&cam_sensor_active_rst0>;
+		pinctrl-1 = <&cam_sensor_mclk0_suspend
+				&cam_sensor_suspend_rst0>;
+		gpios = <&tlmm 64 0>,
+			<&tlmm 20 0>;
+		gpio-reset = <1>;
+		gpio-req-tbl-num = <0 1>;
+		gpio-req-tbl-flags = <1 0>;
+		gpio-req-tbl-label = "CAMIF_MCLK0",
+					"CAM_RESET0";
+		cci-master = <0>;
+		status = "ok";
+		clocks = <&camcc CAM_CC_MCLK0_CLK>;
+		clock-names = "cam_clk";
+		clock-cntl-level = "nominal";
+		clock-rates = <24000000>;
+	};
+};
+
+/*==============================*/
+/*     PCA9632 Related Start          */
+/*==============================*/
+/*pca9632-led*/
+&qupv3_se2_i2c {
+	status = "ok";
+	PCA9632: pca9632@62 {
+		compatible = "nxp,pca9632";
+		address-cells = <1>;
+		size-cells = <0>;
+		reg = <0x62>;
+		nxp,inverted-out = "true";
+		led_pwm@0 {
+			label = "red";
+			reg = <0>;
+			linux,default-trigger = "none";
+		};
+		dc_pwm@1 {
+			label = "green";
+			reg = <1>;
+			linux,default-trigger = "none";
+		};
+		unused@2 {
+			label = "blue";
+			reg = <2>;
+			linux,default-trigger = "none";
+		};
+		unused@3 {
+			label = "unused";
+			reg = <3>;
+			linux,default-trigger = "none";
+		};
+	};
+};
