@@ -19,5 +19,5 @@
 	compatible = "qcom,kera-evk", "qcom,kera", "qcom,kerap-evk", "qcom,kerap",
                         "qcom,evk";
 	qcom,msm-id = <731 0x10000>, <732 0x10000>, <731 0x20000>, <732 0x20000>;
-	qcom,board-id = <0x1002F 0>;
+	qcom,board-id = <0x1002F 0>, <0x8002F 0>;
 };
